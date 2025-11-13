@@ -1,0 +1,122 @@
+
+
+CSV File Read Karna:
+Python
+
+import pandas as pd
+df = pd.read_csv("file_ka_naam.csv")
+Tip: Agar "UnicodeDecodeError" aaye, toh encoding parameter ka istemaal karein:
+
+Python
+
+df = pd.read_csv("file.csv", encoding='latin1')
+Excel File Read Karna:
+
+Python
+
+df = pd.read_excel("file_ka_naam.xlsx")
+JSON File Read Karna:
+
+Python
+
+df = pd.read_json("file_ka_naam.json")
+5. Data Ko Save/Write Karna
+Apne DataFrame ko alag-alag file formats mein save karna.
+
+DataFrame Banaan (Dictionary se):
+
+Python
+
+data = {'Name': ['Ram', 'Shyam'], 'Age': [20, 25]}
+df = pd.DataFrame(data)
+CSV File Mein Save Karna:
+
+Python
+
+df.to_csv("new_file.csv")
+Tip: File mein extra index column (0, 1, 2...) hatane ke liye index=False ka istemaal karein:
+
+Python
+
+df.to_csv("new_file.csv", index=False)
+Excel File Mein Save Karna:
+
+Python
+
+df.to_excel("new_file.xlsx", index=False)
+JSON File Mein Save Karna:
+
+Python
+
+df.to_json("new_file.json")
+6. Data Ko Explore Karna (Data Ko Samajhna)
+Data ko load karne ke baad, use jaanchne ke mukhya methods:
+
+.head(): DataFrame ki shuruaati 5 rows dikhata hai.
+
+Python
+
+print(df.head())
+print(df.head(10)) # Shuruaati 10 rows
+.tail(): DataFrame ki aakhri 5 rows dikhata hai.
+
+Python
+
+print(df.tail())
+.info(): DataFrame ki poori summary deta hai (Total rows, total columns, har column ka data type, aur kitni non-null values hain).
+
+Python
+
+print(df.info())
+.describe(): Sirf numerical columns ki statistical summary deta hai (jaise count, mean, std, min, max, aur quartiles - 25%, 50%, 75%).
+
+Python
+
+print(df.describe())
+.shape: DataFrame ka aakaar (rows ki ginti, columns ki ginti) batata hai.
+
+Python
+
+print(df.shape)
+.columns: Sabhi columns ke naam list ke roop mein deta hai.
+
+Python
+
+print(df.columns)
+7. Data Ko Select Aur Filter Karna
+DataFrame se zaroori data nikaalna.
+
+Ek Column Select Karna:
+
+Python
+
+# Yeh ek 'Series' return karega
+names = df['Name']
+Multiple Columns Select Karna:
+
+Python
+
+# Double brackets [[...]] ka istemaal hota hai
+# Yeh ek naya 'DataFrame' return karega
+subset = df[['Name', 'Age', 'City']]
+Rows Ko Filter Karna (Single Condition): Ise Boolean Indexing kehte hain.
+
+Python
+
+# Sirf unhe dikhao jinki salary 50000 se zyada hai
+high_salary_df = df[df['Salary'] > 50000]
+Multiple Conditions se Filter Karna:
+
+"AND" Condition (&): Jab dono conditions sach honi chahiye.
+
+Python
+
+# Age > 30 AUR Salary > 50000
+result = df[(df['Age'] > 30) & (df['Salary'] > 50000)]
+"OR" Condition (|): Jab koi ek condition bhi sach ho.
+
+Python
+
+# Age > 35 YA Performance Score > 90
+result = df[(df['Age'] > 35) | (df['Performance_Score'] > 90)]
+Zaroori: Multiple conditions ko hamesha parenthesis () mein wrap karein.
